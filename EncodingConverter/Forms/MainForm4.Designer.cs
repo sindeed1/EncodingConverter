@@ -404,7 +404,6 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.txtInputPath.Location = new System.Drawing.Point(87, 21);
             this.txtInputPath.Name = "txtInputPath";
-            this.txtInputPath.ReadOnly = true;
             this.txtInputPath.Size = new System.Drawing.Size(322, 20);
             this.txtInputPath.TabIndex = 1;
             // 

@@ -542,13 +542,21 @@ namespace EncodingConverter.Forms
         }
         private void BtnOpen_Click(object sender, EventArgs e)
         {
-            //OpenFileDialog op = new OpenFileDialog();
-            _OFD.Value.Title = Properties.Resources.Message_OpenTheFileYouWantToConvertEncodingFor;// Program.ResourceManager.GetString("Message_OpenTheFileYouWantToConvertEncodingFor");
-            _OFD.Value.Filter = Properties.Resources.Filter_AllFiles;// Program.ResourceManager.GetString("Filter_AllFiles");
-            _OFD.Value.FileName = txtInputPath.Text;
-            if (_OFD.Value.ShowDialog(this) == System.Windows.Forms.DialogResult.OK)
+            //Code added to test FielAccess for WinForms with DesktopDridge:
+            if (String.IsNullOrWhiteSpace(txtInputPath.Text))
             {
-                ChangeInputFile(_OFD.Value.FileName);
+                //OpenFileDialog op = new OpenFileDialog();
+                _OFD.Value.Title = Properties.Resources.Message_OpenTheFileYouWantToConvertEncodingFor;// Program.ResourceManager.GetString("Message_OpenTheFileYouWantToConvertEncodingFor");
+                _OFD.Value.Filter = Properties.Resources.Filter_AllFiles;// Program.ResourceManager.GetString("Filter_AllFiles");
+                _OFD.Value.FileName = txtInputPath.Text;
+                if (_OFD.Value.ShowDialog(this) == System.Windows.Forms.DialogResult.OK)
+                {
+                    ChangeInputFile(_OFD.Value.FileName);
+                }
+            }
+            else
+            {
+                ChangeInputFile(txtInputPath.Text);
             }
         }
 
