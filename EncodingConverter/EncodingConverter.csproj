@@ -270,13 +270,13 @@
     </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\CommandLineHelper\CommandLineStandard.csproj">
-      <Project>{4d386296-29fb-4c72-b9d0-83e9fc70e760}</Project>
-      <Name>CommandLineStandard</Name>
-    </ProjectReference>
+    <Folder Include="CommandLine\" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="CommandLine\" />
+    <ProjectReference Include="..\..\CommandLineStandard\CommandLineStandard.csproj">
+      <Project>{f7a87b0f-a397-ef71-54b2-dd6898e83292}</Project>
+      <Name>CommandLineStandard</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
